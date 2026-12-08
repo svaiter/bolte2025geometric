@@ -75,7 +75,7 @@ observations, 17 formalization notes, each anchored in the TeX and linked to the
 
 ## Build
 
-Lean `leanprover/lean4:v4.36.0-rc2`; SVaiterLib `v2026.12.2`, which pins Mathlib `1b1ccf4b` and TauCeti `2c9b12be`.
+Lean `leanprover/lean4:v4.36.0-rc2`; SVaiterLib `v2026.12.3`, which pins Mathlib `1b1ccf4b` and TauCeti `2c9b12be`.
 
 ```bash
 scripts/setup.sh     # once: Mathlib oleans, and the mappings of TauCeti's olean cache

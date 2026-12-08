@@ -17,4 +17,4 @@ globs = ["Bolte2025Geometric", "Bolte2025Geometric.+"]
 [[require]]
 name = "SVaiterLib"
 git = "https://github.com/svaiter/SVaiterLib"
-rev = "v2026.12.2"
+rev = "v2026.12.3"
