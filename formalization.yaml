@@ -8,7 +8,7 @@ project:
     (arXiv:2407.12372v2), following https://github.com/svaiter/mypubs/blob/main/CONVENTIONS.md.
   authors:
     - "Samuel Vaiter"
-  license: "NOASSERTION"
+  license: "Apache-2.0"
 
 sources:
   - title: "Geometric and computational hardness of bilevel programming"

@@ -88,3 +88,9 @@ From a [svaiter/mypubs](https://github.com/svaiter/mypubs) workspace, `scripts/v
 also checks the sidecar files (schemas, TeX hashes, anchors, Lean declarations) and writes `build/assumed.json`.
 
 This repository was `svaiter/HardnessBilevelProgramming` (library `HardnessBilevel`, namespace `Bilevel`).
+
+## License
+
+The Lean code, sidecar files and documentation are under [Apache-2.0](LICENSE). The files in `tex/` are the
+authors' arXiv source, distributed under its arXiv licence (arXiv non-exclusive distribution licence 1.0), not under
+Apache-2.0.
