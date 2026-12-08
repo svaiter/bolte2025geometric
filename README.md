@@ -69,13 +69,13 @@ observations, 17 formalization notes, each anchored in the TeX and linked to the
 | `Bolte2025Geometric/` | conditional layer: `Framework/` (argmin, value functions, Berge, classes), `Semialgebraic/`, `Gadgets/`, `Smooth/`, `Unbounded/`, `Bounded/`, `Convex/`, `Hardness/`, `Pessimistic.lean`, `Assumed.lean` (binder policy) |
 | `Bolte2025Geometric/Unconditional/` | the main theorems with every assumed result discharged |
 | `sidecar/` | `source.lock`, `map.yaml`, `remarks.yaml` (schemas in svaiter/mypubs) |
+| `sidecar/editorial/` | editorial layer of the explorer: `content.json` (titles, summaries, proof steps, `uses` explanations, each anchored in the TeX or the Lean), `figures.js`, `ledger.json` (independent review verdicts, bound to claim and evidence hashes), `audit/` (review packets and calibration) |
 | `formalization.yaml` | [formalization.yaml](https://github.com/mathlib-initiative/formalization.yaml) v0.4 metadata |
 | `blueprint.md`, `notes/` | mathematical plan, research, audits and per-unit reports of the formalization |
-| `visual-paper/` | generator of the first visual paper (to be replaced by the explorer of svaiter/mypubs) |
 
 ## Build
 
-Lean `leanprover/lean4:v4.36.0-rc2`; SVaiterLib `v2026.12.1`, which pins Mathlib `1b1ccf4b` and TauCeti `2c9b12be`.
+Lean `leanprover/lean4:v4.36.0-rc2`; SVaiterLib `v2026.12.2`, which pins Mathlib `1b1ccf4b` and TauCeti `2c9b12be`.
 
 ```bash
 scripts/setup.sh     # once: Mathlib oleans, and the mappings of TauCeti's olean cache
@@ -86,6 +86,10 @@ scripts/check.sh     # build, forbidden tokens, no assumed-result instance in th
 
 From a [svaiter/mypubs](https://github.com/svaiter/mypubs) workspace, `scripts/validate papers/bolte2025geometric`
 also checks the sidecar files (schemas, TeX hashes, anchors, Lean declarations) and writes `build/assumed.json`.
+
+The explorer (proof map, statements and proofs from the TeX, Lean links, remarks, assumed results) is generated
+from these files by the generator of svaiter/mypubs: `node explorer/build.mjs papers/bolte2025geometric`, output
+in `build/explorer/`. It replaces the earlier `visual-paper/` generator (in the history of this repository).
 
 This repository was `svaiter/HardnessBilevelProgramming` (library `HardnessBilevel`, namespace `Bilevel`).
 

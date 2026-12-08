@@ -137,8 +137,8 @@ statements:
     uses: [thm215, prop26, cor29, thm23]
   - id: pessimistic
     label: "subsection:summary_results"
-    number: "2.4"
-    kind: remark
+    number: "§2.4"
+    kind: result
     lean:
       conditional: [Bolte2025Geometric.pess_thm221]
       unconditional: [Bolte2025Geometric.Unconditional.pess_thm221]
