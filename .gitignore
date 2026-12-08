@@ -3,3 +3,7 @@
 *.ilean
 *.trace
 *.hash
+
+# arXiv sources kept local only (CONVENTIONS §2)
+/.tex/
+/build/

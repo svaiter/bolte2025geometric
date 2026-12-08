@@ -1,100 +1,90 @@
-# HardnessBilevel
-
-A Lean 4 + Mathlib formalization of the results of
+# Geometric and computational hardness of bilevel programming — Lean 4 formalization
 
 > J. Bolte, T. Lê, E. Pauwels, S. Vaiter, *Geometric and computational hardness of bilevel programming*,
-> Mathematical Programming, 2025 (arXiv:2407.12372).
+> [arXiv:2407.12372v2](https://arxiv.org/abs/2407.12372v2) (Mathematical Programming, 2025).
 
-The mathematical plan is `blueprint.md` (proof routes, Lean encoding, paper errata); the execution plan is `PLAN.md`.
-The core library `HardnessBilevel` has 36 files, about 7000 lines and 700 declarations and builds with no `sorry`.
-The library `HardnessBilevelUnconditional` adds proved instances of the three real-algebraic-geometry facts the core
-library takes as hypotheses, and the main theorems with no hypothesis left. Every main theorem, in both forms, depends
-only on `propext`, `Classical.choice`, `Quot.sound` (run `scripts/check.sh`).
+Fully auto-formalized, without human intervention on the Lean code. Lean checks the proofs, **not** that the
+statements say what the paper says: read the formalization remarks and the assumed results below. This repository
+follows the conventions of [svaiter/mypubs](https://github.com/svaiter/mypubs/blob/main/CONVENTIONS.md).
 
-NOTE: this is a work in progress, fully auto-formalized without human intervention on the Lean 4 code.
+**Explore it:** [samuelvaiter.com/publications/bolte2025geometric](https://samuelvaiter.com/publications/bolte2025geometric/)
+(results, proof dependencies, links to the Lean declarations).
 
-## Visual paper
+## Summary
 
-Explore the paper's results, proof dependencies, and links to the Lean formalization in the
-[published visual paper](https://samuelvaiter.com/publications/bolte2025geometric/).
-The generator and instructions for building it locally are in [visual-paper/](visual-paper/README.md).
+* **18 statements** of the paper mapped to Lean in [`sidecar/map.yaml`](sidecar/map.yaml), with their fidelity:
+  7 exact, 3 clarified, 1 generalized, 6 corrected, 1 partial (Theorem 3.2: the reduction is formalized, not the
+  Σ₂ᵖ-hardness, since Mathlib has no complexity classes).
+* **No `sorry`, no axiom**: every main theorem depends only on `propext`, `Classical.choice`, `Quot.sound`.
+* **Assumed results: 3, all proved** (next section). Every main theorem is available without any assumption in
+  `Bolte2025Geometric.Unconditional`.
 
-## Toolchain
+## Assumed results
 
-Lean `leanprover/lean4:v4.36.0-rc2`. Pinned in `lakefile.toml` / `lake-manifest.json`:
+Three published results used by the paper are taken as **hypotheses** (never axioms), as classes of
+[SVaiterLib](https://github.com/svaiter/SVaiterLib) (registry with citations: its `assumed.yaml`). The conditional
+layer `Bolte2025Geometric` carries them as binders, visible in each signature; the unconditional layer discharges them
+with the proofs of `SVaiterLib.Assumed.Proofs`.
 
-| dependency | commit | role |
+| paper | assumed result | status |
 |---|---|---|
-| Mathlib | `1b1ccf4b` | everything |
-| [Semialgebraic](https://github.com/svaiter/Semialgebraic) | see `lakefile.toml` | proofs of A1, A2, A3 over `ℝ` |
-| [TauCeti](https://github.com/TauCetiProject/TauCeti) | `2c9b12be` (through Semialgebraic) | semialgebraic sets, Tarski–Seidenberg |
+| Theorem 2.3 (Tarski–Seidenberg) | `SVaiterLib.Assumed.TarskiSeidenberg` | **proved** (TauCeti, cylindrical algebraic decomposition) |
+| Proposition 2.4 (closed semialgebraic sets) | `SVaiterLib.Assumed.FinitenessTheorem` | **proved** (SVaiterLib) |
+| Proposition 2.5 (growth), **corrected statement** | `SVaiterLib.Assumed.PolynomialGrowth` | **proved** (SVaiterLib) |
+
+Proposition 2.5 is false as stated for `n ≥ 2` (`1/(x₁ − x₂)` off the diagonal, `0` on it); the class adds
+"bounded on bounded sets" (remark `e1`).
+
+Which main theorems use which assumed result is extracted from Lean (`lake exe assumed`, see the validator of
+svaiter/mypubs), never written by hand:
+
+| paper | conditional form (`Bolte2025Geometric.`) | assumed results used | unconditional form |
+|---|---|---|---|
+| Theorem 1.1 | `exists_smooth_of_lowerSemicontinuous_proper` | none | (same) |
+| Proposition 2.6 | `valueFun_isExtSemialgebraic` | TarskiSeidenberg | `Unconditional.valueFun_isExtSemialgebraic` |
+| Corollary 2.9 | `cor29` | none | (same) |
+| Theorem 2.12 | `thm212_eq_SA` | TarskiSeidenberg | `Unconditional.thm212_eq_SA` |
+| Theorem 2.15 | `thm215_eq` | all three | `Unconditional.thm215_eq` |
+| Theorem 2.18 | `thm218_main` | TarskiSeidenberg | `Unconditional.thm218_main` |
+| Theorem 2.20 | `thm220_main` | TarskiSeidenberg, FinitenessTheorem | `Unconditional.thm220_main` |
+| Theorem 2.21 | `thm221_eq` | all three | `Unconditional.thm221_eq` |
+| §2.4 (pessimistic) | `pess_thm11` … `pess_thm221` | as optimistic | `Unconditional.pess_thm212` … `Unconditional.pess_thm221` |
+| Lemma 3.3, Theorem 3.2 (reduction) | `SSI.lemma33`, `reduce_correct` | none | (same) |
+
+## Formalization remarks
+
+**Formalization remarks:** Items below reflect formalization notes, implicit hypotheses, or statement observations
+surfaced during automated formalization. *These are not claims of errors in the paper unless marked "erratum
+(confirmed by the authors)".*
+
+The 29 remarks are in [`sidecar/remarks.yaml`](sidecar/remarks.yaml): 3 implicit hypotheses, 9 statement
+observations, 17 formalization notes, each anchored in the TeX and linked to the Lean declarations; all have status
+`open` (not yet reviewed by the authors). The longer discussion is the errata table of [`blueprint.md`](blueprint.md) §5.
+
+## Repository
+
+| path | content |
+|---|---|
+| `tex/` | arXiv v2 TeX, unmodified (hashes in `sidecar/source.lock`) |
+| `Bolte2025Geometric/` | conditional layer: `Framework/` (argmin, value functions, Berge, classes), `Semialgebraic/`, `Gadgets/`, `Smooth/`, `Unbounded/`, `Bounded/`, `Convex/`, `Hardness/`, `Pessimistic.lean`, `Assumed.lean` (binder policy) |
+| `Bolte2025Geometric/Unconditional/` | the main theorems with every assumed result discharged |
+| `sidecar/` | `source.lock`, `map.yaml`, `remarks.yaml` (schemas in svaiter/mypubs) |
+| `formalization.yaml` | [formalization.yaml](https://github.com/mathlib-initiative/formalization.yaml) v0.4 metadata |
+| `blueprint.md`, `notes/` | mathematical plan, research, audits and per-unit reports of the formalization |
+| `visual-paper/` | generator of the first visual paper (to be replaced by the explorer of svaiter/mypubs) |
+
+## Build
+
+Lean `leanprover/lean4:v4.36.0-rc2`; SVaiterLib `v2026.12.1`, which pins Mathlib `1b1ccf4b` and TauCeti `2c9b12be`.
 
 ```bash
 scripts/setup.sh     # once: Mathlib oleans, and the mappings of TauCeti's olean cache
 . scripts/env.sh     # in every shell: lets Lake fetch TauCeti modules instead of compiling them
-lake build           # both libraries
-scripts/check.sh     # build + hygiene + #print axioms of the main theorems, with and without assumptions
+lake build           # conditional and unconditional layers
+scripts/check.sh     # build, forbidden tokens, no assumed-result instance in the conditional layer, axioms
 ```
 
-Without `scripts/env.sh` the build is still correct, but Lake compiles the imported part of TauCeti from source.
-`lake build HardnessBilevel` builds the core library alone.
+From a [svaiter/mypubs](https://github.com/svaiter/mypubs) workspace, `scripts/validate papers/bolte2025geometric`
+also checks the sidecar files (schemas, TeX hashes, anchors, Lean declarations) and writes `build/assumed.json`.
 
-## Assumptions, and their proofs
-
-Mathlib has no real algebraic geometry beyond the basics, so three facts are **quarantined as Prop-classes** in
-`HardnessBilevel/Assumptions/Classes.lean` and taken as explicit instance-implicit hypotheses by the theorems of the
-core library that need them. The core library declares **no instance** of them, so every dependency is visible in a
-theorem's signature.
-
-All three are now **proved**: the companion library `Semialgebraic` proves them over `ℝ` on top of TauCeti, and
-`HardnessBilevelUnconditional/Instances.lean` declares the instances (each is the companion's interface theorem with
-no glue, since `Bilevel.IsSemialgebraic` and `TauCeti.IsSemialgebraic` have the same body). No unproved instance
-exists anywhere (`scripts/check.sh` enforces this).
-
-| id | class | content | proved by (namespace `Semialgebraic.Interface`) |
-|---|---|---|---|
-| A1 | `HasSemialgebraicProjections` | Tarski–Seidenberg: projections of semialgebraic sets are semialgebraic | `image_comp_inl` (TauCeti's cylindrical algebraic decomposition) |
-| A2 | `HasFinitenessTheorem` | closed semialgebraic sets are finite unions of finite intersections of `{p ≥ 0}` (paper Prop 2.4) | `exists_eq_iUnion_iInter_nonneg` (weighted Łojasiewicz inequality) |
-| A3 | `HasGrowthBound` | a semialgebraic function bounded on bounded sets is polynomially bounded (corrected paper Prop 2.5) | `growth` (growth of fibrewise suprema) |
-
-`HardnessBilevelUnconditional/Main.lean` restates, in namespace `Bilevel.Unconditional` and under the same names,
-every theorem of the table below that has an entry in the "assumptions" column, with the class binders removed:
-`valueFun_isExtSemialgebraic`, `pvalueFun_isExtSemialgebraic`, `thm212_eq_SA`, `thm215_supset`, `thm215_eq`,
-`thm218_main`, `thm220_supset`, `thm220_main`, `thm221_compact_sa_incl` (and `_pess`), `thm221_eq`, `pess_thm212`,
-`pess_thm215`, `pess_thm218`, `pess_thm220`, `pess_thm221`.
-
-## Results
-
-| paper | Lean (namespace `Bilevel`) | file | assumptions of the core statement (all proved, see above) |
-|---|---|---|---|
-| Thm 1.1 (C^∞ bilevel ⇒ any lsc function) | `exists_smooth_of_lowerSemicontinuous` | `Smooth/Thm11.lean` | none |
-| Cor 2.9 (compact lower level: lsc, real, bounded) | `cor29`, `lowerSemicontinuous_valueFun` | `Framework/Berge.lean` | none |
-| Prop 2.6 (value functions are semialgebraic, any semialgebraic Y) | `valueFun_isExtSemialgebraic` | `Semialgebraic/Value.lean` | A1 |
-| Thm 2.12 construction | `exists_bilevel_valueFun_eq` | `Unbounded/Thm212.lean` | none |
-| Thm 2.12, `P_unbound = SA` | `thm212_eq_SA` | `Semialgebraic/Value.lean` | A1 (⊆ only) |
-| Thm 2.15 construction | `thm215_of_presentation`, `thm215_supset` | `Bounded/Thm215Core.lean`, `Bounded/Thm215.lean` | A1, A2, A3 |
-| Thm 2.15, `P_bounded = SA ∩ LSC ∩ CB` | `thm215_eq` | `Bounded/Thm215.lean` | A1, A2, A3 |
-| Lemma 2.19 (indicator of a basic set, convex lower level) | `lemma219` | `Convex/Lemma219.lean` | none |
-| Thm 2.18, `PP ⊆ C_unbound ⊆ SA` | `thm218_PP_subset`, `thm218_main` | `Framework/Classes.lean`, `Semialgebraic/Value.lean` | none / A1 |
-| Thm 2.20 construction | `t220_core`, `thm220_supset` | `Convex/Thm220Core.lean`, `Convex/Thm220.lean` | none / A2 |
-| Thm 2.20, `PP ∩ LSC ⊆ C_bounded ⊆ SA ∩ LSC ∩ CB` | `thm220_main` | `Convex/Thm220.lean` | A1, A2 |
-| Thm 2.21 linearization (any Y) | `t221_linearize` | `Convex/Linearize.lean` | none |
-| Thm 2.21, `C_cc = SA ∩ LSC ∩ CB` | `thm221_eq`, `thm221_compact_sa_incl` | `Convex/Thm221.lean` | A1, A2, A3 / A1 |
-| Lemma 3.3 (optimal value < 0 ⟺ YES instance), degree ≤ 5 | `SSI.lemma33`, `reduce_correct`, `SSI.totalDegree_Pp/Qp` | `Hardness/*.lean` | none |
-| §2.4 pessimistic counterparts | `pess_thm11` … `pess_thm221` | `Pessimistic.lean` | as optimistic |
-
-Theorem 3.2's Σ₂ᵖ-hardness statement is not formalized (Mathlib has no complexity classes); the reduction and its
-correctness are. See `blueprint.md` §5 for the confirmed errata in the paper that the formalization works around
-(notably: Prop 2.5 is false as stated for n ≥ 2; the §2.1 graph formula assumes attainment; eq. (18) needs Y ≠ ∅).
-
-## Layout
-
-- `Framework/`: argmin sets, value functions in `EReal`, polynomial functions, boxes, semicontinuity, Berge, classes
-- `Semialgebraic/`: semialgebraic sets (generated set algebra), normal forms, preimages, extended-real functions,
-  projection calculus (A1), Prop 2.6, hulls
-- `Gadgets/`: zero-locus and escape gadgets, box gadgets
-- `Smooth/`, `Unbounded/`, `Bounded/`, `Convex/`, `Hardness/`, `Pessimistic.lean`: the theorems
-- `Assumptions/`: the three classes
-- `HardnessBilevelUnconditional/`: proved instances of the three classes (`Instances.lean`) and assumption-free forms of
-  the main theorems (`Main.lean`)
-- `notes/`: research, audits and consolidation behind the blueprint; `notes/lean-reports/`: writer and audit reports per unit
+This repository was `svaiter/HardnessBilevelProgramming` (library `HardnessBilevel`, namespace `Bilevel`).

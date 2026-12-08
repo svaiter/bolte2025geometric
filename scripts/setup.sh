@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-time setup: Mathlib oleans, then the input-to-output mappings of TauCeti's olean cache.
-# TauCeti artifacts are downloaded lazily, only for the modules the Semialgebraic companion imports.
+# TauCeti artifacts are downloaded lazily, only for the modules this project imports.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/env.sh

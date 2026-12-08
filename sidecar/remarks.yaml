@@ -1,0 +1,323 @@
+# Formalization remarks on arXiv:2407.12372v2
+# (schema: https://github.com/svaiter/mypubs/blob/main/schemas/remarks.schema.json).
+# Converted from the reviewed correction notes of the first visual paper and the errata table of blueprint.md (§5).
+# Status is `open` for all: only the authors set `acknowledged` or `erratum`.
+
+remarks:
+  - id: e1
+    kind: statement-observation
+    status: open
+    title: "Add local boundedness to the growth proposition"
+    tex:
+      - {file: "tex/main.tex", start: 35961, end: 36349, sha256: "b174b3211f0def573dcf007b11df14125e28a8fa6b5802470442709164103779"}
+    lean: [SVaiterLib.Assumed.PolynomialGrowth, Bolte2025Geometric.Unconditional.thm215_eq]
+    text: "Use a bound on the absolute value and require the real semialgebraic function to be bounded on bounded sets."
+    details:
+      - {file: "blueprint.md", start: 155690, end: 156333, sha256: "5b6b7c43551ba8bc4995cef8454d948313c17692866b7fadb4f9f1cee455bfda"}
+      - {file: "blueprint.md", start: 60331, end: 60774, sha256: "fe819089e67e18369755f836ffa796cf0de0cda2f130d2cc327fc9f9221ddad5"}
+  - id: e2
+    kind: formalization-note
+    status: open
+    title: "Correct the sign-cell normal form"
+    tex:
+      - {file: "tex/main.tex", start: 163765, end: 165865, sha256: "a20c457b0d2904ecf99d1d1e0aca1b20b66da01fb6e6df79ba9d45e2eca9761b"}
+    lean: [Bolte2025Geometric.Unconditional.thm212_eq_SA, Bolte2025Geometric.Unconditional.thm218_main]
+    text: "A sign cell is either contained in or disjoint from each set being decomposed, with negative signs written as strict positivity of the negated polynomial."
+    details:
+      - {file: "blueprint.md", start: 156333, end: 156988, sha256: "2ef8a993be26a0023b825d3dc19fd553f4714550ea3875225e99da1ee4768036"}
+  - id: e3
+    kind: statement-observation
+    status: open
+    title: "Use extended-real representation classes"
+    tex:
+      - {file: "tex/main.tex", start: 49936, end: 50753, sha256: "1368917a48ba1b6c6cd6ab1e41c99ee885a89b26880be21de6351c4f0df7c2ee"}
+    lean: [Bolte2025Geometric.Unconditional.thm212_eq_SA]
+    text: "Allow positive and negative infinity in the unbounded-box class so that its codomain agrees with the semialgebraic class."
+    details:
+      - {file: "blueprint.md", start: 156988, end: 157362, sha256: "6b54a93faf0fb4d95e3985fb2754ce4e129408636b0bb6e44ae43b80483764bb"}
+  - id: e4
+    kind: formalization-note
+    status: open
+    title: "Use a two-sided bound in the bounded-box proof"
+    tex:
+      - {file: "tex/main.tex", start: 69034, end: 71741, sha256: "8c9276d3073a19a0632d3b3d788c5be54ad36198063f55332c6d7641a1a00232"}
+    lean: [Bolte2025Geometric.Unconditional.thm215_eq]
+    text: "The normalization step requires an absolute-value bound by a positive polynomial, and the proof opening should refer to Theorem 2.15."
+    details:
+      - {file: "blueprint.md", start: 157362, end: 157874, sha256: "ab17b654d0c8e982bcd45517662048294b43e24978c51cde5ec8abc6eb27380a"}
+  - id: e5
+    kind: formalization-note
+    status: open
+    title: "Justify the bounded-box normalization"
+    tex:
+      - {file: "tex/main.tex", start: 69874, end: 71741, sha256: "fc2793c01bf6473a3c1468fbe731c3d803013f299836987a3229135948ac45af"}
+    lean: [Bolte2025Geometric.Unconditional.thm215_eq]
+    text: "The repository uses the closed semialgebraic epigraph and substitutes the scaled output into its polynomial description."
+    details:
+      - {file: "blueprint.md", start: 157874, end: 158708, sha256: "3ad414c4a7a5ee5ee8dc00d4b5d14db0eae5027fc90d65eb2babba26ab24e50c"}
+      - {file: "blueprint.md", start: 97022, end: 97715, sha256: "90a10b1fd3a37c5a43240dc8b7db36d435bc8f6462da1d96786748abf149fbff"}
+  - id: e6
+    kind: statement-observation
+    status: open
+    title: "Use the semialgebraicity result for arbitrary semialgebraic lower sets"
+    tex:
+      - {file: "tex/main.tex", start: 40214, end: 40846, sha256: "f7fd5255e1e3dfc428c40b04441988155a3fa3ee9098c2a1ecd0cff25593d965"}
+      - {file: "tex/main.tex", start: 108342, end: 108842, sha256: "e6a87d6674e5e7349321004855062c4019ef9830143f55b7ff8afd130fa47cd0"}
+    lean: [Bolte2025Geometric.Unconditional.valueFun_isExtSemialgebraic, Bolte2025Geometric.Unconditional.thm221_eq]
+    text: "Apply Proposition 2.6 to a semialgebraic feasible set and combine it with Corollary 2.9 for the compact convex inclusion."
+    details:
+      - {file: "blueprint.md", start: 158708, end: 159178, sha256: "9eec91e541e03e804568431f71653d536252b1a58923dd55e6df7198a605ab1c"}
+  - id: e7
+    kind: implicit-hypothesis
+    status: open
+    title: "Require the compact convex feasible set to be nonempty"
+    tex:
+      - {file: "tex/main.tex", start: 107980, end: 108842, sha256: "428df3922894a48b892eacf09503243abeff6400aef11b0b1ee2ee0a4e9acfdd"}
+    lean: [Bolte2025Geometric.Unconditional.thm221_eq]
+    text: "An empty lower feasible set gives an identically positive-infinite optimistic value, so nonemptiness is part of the compact convex class."
+    details:
+      - {file: "blueprint.md", start: 159178, end: 159514, sha256: "010a06866960ddbd379362ece07eb3fcff4fd966efcbb82f52ed8da2feb099bd"}
+  - id: e8
+    kind: statement-observation
+    status: open
+    title: "Describe an infimum without assuming attainment"
+    tex:
+      - {file: "tex/main.tex", start: 37594, end: 38214, sha256: "c0d56949bde0370849bad94213a2fa9241f6663848ebfed5306cc0508c7f9ba1"}
+    lean: [Bolte2025Geometric.Unconditional.valueFun_isExtSemialgebraic]
+    text: "A finite value is a lower bound on all feasible upper outputs with feasible outputs arbitrarily close above it."
+    details:
+      - {file: "blueprint.md", start: 159514, end: 160150, sha256: "5731632fcfcd0f14c635e403fa47729c8b97363ab8345bb6c0c61c297bd26831"}
+      - {file: "blueprint.md", start: 64869, end: 65437, sha256: "093602cb83fc7a15e965e85b39a6a3d336467c97e56dc62ef7712d410406b4a5"}
+  - id: e9
+    kind: implicit-hypothesis
+    status: open
+    title: "Require nonemptiness for real values"
+    tex:
+      - {file: "tex/main.tex", start: 43156, end: 43708, sha256: "3e3a4692d10da421a1549b987ee3beff15bb6e721edbe3f8757d4580e5a1debd"}
+    lean: [Bolte2025Geometric.cor29]
+    text: "Compactness alone gives lower semicontinuity, and nonemptiness is needed for real-valuedness and boundedness on compact sets."
+    details:
+      - {file: "blueprint.md", start: 160150, end: 160806, sha256: "9e6fd58ab67d884878f9b61b0b6f02c3a0f33cf9a2f329f115ada1bd4d6ff992"}
+      - {file: "blueprint.md", start: 79693, end: 81060, sha256: "369d41de94173bff4367254109db38125c8fc2f3416c7052e490365901b17e65"}
+  - id: e10
+    kind: formalization-note
+    status: open
+    title: "Use the matching infinite-locus indices"
+    tex:
+      - {file: "tex/main.tex", start: 58101, end: 59054, sha256: "7f55f1b08e781c41111a1b2eff8d14bb4fd4838e27b7f1aed5d5150756f63120"}
+    lean: [Bolte2025Geometric.Unconditional.thm212_eq_SA]
+    text: "The positive and negative blocks in the unbounded construction must use their respective semialgebraic sets and variable blocks."
+    details:
+      - {file: "blueprint.md", start: 160806, end: 161139, sha256: "397a203db78ffd1221a168496176542a74daf2aa8b6ddbf52ac524b0e7a8897e"}
+  - id: e11
+    kind: statement-observation
+    status: open
+    title: "Treat pessimistic unbounded realization by negation"
+    tex:
+      - {file: "tex/main.tex", start: 121292, end: 122643, sha256: "c54e052febd5ba02e3ccae03bf0ef9a4dee6bd31e7ea6bb7bb50bbbd976f6264"}
+    lean: [Bolte2025Geometric.Unconditional.thm212_eq_SA, Bolte2025Geometric.Unconditional.pess_thm221]
+    text: "In the extended-real unbounded construction, a negative-infinite target permits every real output on the minimizer set, so taking a supremum gives positive infinity there."
+    details:
+      - {file: "blueprint.md", start: 161139, end: 161599, sha256: "3cd21f2ab67127d0377206c9e56d54aa6e78e0bba175fe2be95fe8f4e0362133"}
+      - {file: "blueprint.md", start: 154019, end: 154928, sha256: "1834e4b940b50393dc6b83b7ef28315e6420b6343e871b8a8f16f46bc880c9c7"}
+  - id: e13
+    kind: formalization-note
+    status: open
+    title: "Use the finite graph and valid padding"
+    tex:
+      - {file: "tex/main.tex", start: 53231, end: 54804, sha256: "dce56ec51360f610f30cccbcf5affc40d37ca724e9905766c50acbc747f0cfc7"}
+    lean: [Bolte2025Geometric.IsExtSemialgebraic, Bolte2025Geometric.Unconditional.thm212_eq_SA]
+    text: "The graph lives over the finite-valued domain, and padding an outer union requires empty basic sets or duplicates."
+    details:
+      - {file: "blueprint.md", start: 161979, end: 162607, sha256: "e1572194d3dbc2e5e1cd5d0b9c672b0cccbd229e5b505d9368eb82ca51d53324"}
+  - id: e14
+    kind: formalization-note
+    status: open
+    title: "Include every lower coordinate in the epigraph construction"
+    tex:
+      - {file: "tex/main.tex", start: 152896, end: 153877, sha256: "defeb11e8fa5287871c1a397f69abb7326a084eb2ecb1204be881e3559c599dc"}
+    lean: [Bolte2025Geometric.exists_smooth_of_lowerSemicontinuous_proper]
+    text: "On the effective domain, the lower minimizers satisfy the epigraph condition in their output coordinate and the reciprocal relation in the two auxiliary coordinates."
+    details:
+      - {file: "blueprint.md", start: 162607, end: 163177, sha256: "b6602d5dec97b13ae75b4bec2911136382e5fa3b6bde53b89a5e496bde4c7957"}
+      - {file: "blueprint.md", start: 72173, end: 73708, sha256: "763f322c04e063d39d59017d0218cdaa1445f4629654d7c6f577e4f472fe3f3c"}
+  - id: e15
+    kind: formalization-note
+    status: open
+    title: "Keep upper variables in the lifted coefficients"
+    tex:
+      - {file: "tex/main.tex", start: 112252, end: 113160, sha256: "b55000b71801f82b2f3dd8c00bf0be1881d8ce49213976d2f0ee18cd525f199c"}
+    lean: [Bolte2025Geometric.Unconditional.thm221_eq]
+    text: "The coefficients of lower monomials depend polynomially on the upper variables."
+    details:
+      - {file: "blueprint.md", start: 163177, end: 163448, sha256: "b5b8a90dd76d4dbfbd2031467e43322021ab93ce1ac1b7b9725b3cb102e14aeb"}
+      - {file: "blueprint.md", start: 127235, end: 128006, sha256: "e2186c855174de121365950e811ef6ce4d80bee2b847c57e0c1f539d50c4c687"}
+  - id: e16
+    kind: formalization-note
+    status: open
+    title: "Use only positive-weight terms in the minimizer argument"
+    tex:
+      - {file: "tex/main.tex", start: 113489, end: 114623, sha256: "c51a79681a5a947c6f24680a97cc05d4813d7ca61dd83f082b3984d5f857e0cd"}
+    lean: [Bolte2025Geometric.Unconditional.thm221_eq]
+    text: "In a lifted minimizer, an original point must minimize the lower objective whenever its convex-combination weight is positive."
+    details:
+      - {file: "blueprint.md", start: 163448, end: 164176, sha256: "e6e5b3cd0a6b0a9e2d989525dc4c01e94fd83cf31836636ea28a1688078b4b64"}
+      - {file: "blueprint.md", start: 129373, end: 130211, sha256: "c30a06a743bfd691ee6ec2c6efdc3b4097f8a8b91c2daa89e78f607d43b2abd2"}
+  - id: e17
+    kind: implicit-hypothesis
+    status: open
+    title: "Make the convexity domain explicit"
+    tex:
+      - {file: "tex/main.tex", start: 75859, end: 76852, sha256: "eb9f391e72e0d31de3cb7eb5a03bd8570dd003c9a09be210951c6c4e4b2283fd"}
+    lean: [Bolte2025Geometric.Unconditional.thm218_main, Bolte2025Geometric.Unconditional.thm220_main, Bolte2025Geometric.Unconditional.thm221_eq]
+    text: "The repository constructions make the lower objective convex on the whole lower space for every upper point."
+    details:
+      - {file: "blueprint.md", start: 164176, end: 164372, sha256: "0dd6856c03ee8283b64cb49dcf7ae38eb250f68c6de6f70809a4ba15bb61eec5"}
+      - {file: "blueprint.md", start: 106796, end: 107207, sha256: "03262a65d7e044175c8264539442be9992741c41e3cbfbac1a7f7d5c2d3ae059"}
+  - id: e18
+    kind: formalization-note
+    status: open
+    title: "Put the linear term inside the sum"
+    tex:
+      - {file: "tex/main.tex", start: 81413, end: 81771, sha256: "d53c27d0f2d8e0ef483ac535a618e9d21b4ae7bba13aaec81c80e7d2862e5631"}
+    lean: [Bolte2025Geometric.lemma219_exists]
+    text: "Each strict-inequality block has its own linear term in the original lower objective."
+    details:
+      - {file: "blueprint.md", start: 164372, end: 164552, sha256: "f0b4ae7883a29476172d4a483e1fa97e3ea2728bb905ad7bde4c9aa03c1b23be"}
+      - {file: "blueprint.md", start: 111867, end: 112142, sha256: "1ac3beb9b287825d9ab7b800548ac6dafade87578ef0904bfba2ab70623b16e7"}
+  - id: e19
+    kind: formalization-note
+    status: open
+    title: "Use constancy of indicator outputs"
+    tex:
+      - {file: "tex/main.tex", start: 85740, end: 86302, sha256: "5b70539a0840e2460f1fba4f1046b2045c2076d7276fda126d1a178bd6aae97e"}
+    lean: [Bolte2025Geometric.lemma219_exists, Bolte2025Geometric.Unconditional.thm218_main]
+    text: "The proof combines arbitrary-sign polynomial weights, so the indicator output must equal the indicator at every lower minimizer."
+    details:
+      - {file: "blueprint.md", start: 164552, end: 165288, sha256: "e966d3448fb52e1f44cce7a74ebf8c4e99da14c81c62965ae3f3fa50d1e52f82"}
+      - {file: "blueprint.md", start: 112142, end: 112623, sha256: "66f36459cd76fc7d5517fed1ec7d9f551ee30de200c9d70000a74baf3d1dcfcd"}
+  - id: e20
+    kind: formalization-note
+    status: open
+    title: "Justify the minimum over closed pieces"
+    tex:
+      - {file: "tex/main.tex", start: 100865, end: 101228, sha256: "0300412ce71a2d01d47035aad18a9eee675647361b95567e5728d0c3e1e0b980"}
+    lean: [Bolte2025Geometric.Unconditional.thm220_main]
+    text: "Lower semicontinuity and continuity of the polynomial pieces identify the target as the least polynomial value among pieces whose closures contain the point."
+    details:
+      - {file: "blueprint.md", start: 165288, end: 165449, sha256: "0afebcda0d929601825c8db1f1ad74163f31c9c2f7475de4550eded72aca8b41"}
+      - {file: "blueprint.md", start: 116197, end: 117093, sha256: "35a7153f193287e2cca09f0dac13ae6d3cfd0ade95bad65823c10ea0361b5673"}
+  - id: e21
+    kind: formalization-note
+    status: open
+    title: "Normalize polynomial pieces directly"
+    tex:
+      - {file: "tex/main.tex", start: 101228, end: 101925, sha256: "9de2ace4942b38a5c0a5dde56ac696332c2669e7f7ccf6ce05ff26bb4aa2f306"}
+    lean: [Bolte2025Geometric.Unconditional.thm220_main]
+    text: "A polynomial formed from a sum of squares bounds the pieces from above and avoids invoking the general growth proposition."
+    details:
+      - {file: "blueprint.md", start: 165449, end: 165817, sha256: "e567dc9e75ee4d54dc6394d243c6ed3e39138d90c5068d708042ff4af0fc04fe"}
+      - {file: "blueprint.md", start: 117094, end: 117781, sha256: "c236597124a026f4304813a70bb40e0f5928281a3c84565dfe544e2f8dc0b3f0"}
+  - id: e23
+    kind: formalization-note
+    status: open
+    title: "Account for the selector and sign normalization"
+    tex:
+      - {file: "tex/main.tex", start: 104977, end: 107171, sha256: "455beff1773cd5446b9ffa2514413c489239760b789c498e3af39e35bbd1f0d0"}
+    lean: [Bolte2025Geometric.Unconditional.thm220_main]
+    text: "The selector and the sign variables minimize separately, and the nonpositive normalization ensures that disabled pieces cannot lower the value."
+    details:
+      - {file: "blueprint.md", start: 166007, end: 166590, sha256: "d18f9a4f92c77f194e883b89e4f62a39e4198b02a89bb222e40d4753559f8748"}
+      - {file: "blueprint.md", start: 118669, end: 120669, sha256: "0cff4c913a690c05c91d608da0edf0c423ebd495b4763e6ead83dc088f176630"}
+  - id: e25
+    kind: formalization-note
+    status: open
+    title: "Exclude interior switch minimizers"
+    tex:
+      - {file: "tex/main.tex", start: 144287, end: 145133, sha256: "7b5e25f3a1c07fbd402365362b7941e15a936d516238d3e201128fbb1989a3ef"}
+    lean: [Bolte2025Geometric.SSI.lemma33]
+    text: "The scalar lower switch minimizes at zero for all upper points and also at one exactly for binary upper points."
+    details:
+      - {file: "blueprint.md", start: 167924, end: 168179, sha256: "874e5e47a6a9a537af6ef21ffd98bb335a1b20f70016e4b4b3c12735e61af207"}
+      - {file: "blueprint.md", start: 140984, end: 141688, sha256: "1c666952758c672a4d709d90a0f2e3da5b2b5c8836730f6e02251956ac8cdeb9"}
+  - id: e27
+    kind: formalization-note
+    status: open
+    title: "Use a scalar switch and the actual optimistic minimum"
+    tex:
+      - {file: "tex/main.tex", start: 141009, end: 141331, sha256: "6d0eae3bbed00877c15f40abb021f7ab3751a3cfe6a49c7f051d498f3e824cb2"}
+      - {file: "tex/main.tex", start: 144287, end: 145876, sha256: "99911d43255a9ccfd2adea47f703eb7b03b1a40def6ae536496a08132b5eee9c"}
+    lean: [Bolte2025Geometric.SSI.lemma33]
+    text: "The scalar switch and subset variables are separate, and the optimistic value at a binary upper point is minus the minimum of the subset error objective."
+    details:
+      - {file: "blueprint.md", start: 168179, end: 168692, sha256: "ec61f12a99861dd91e688f5534e12bf559847c0bd283c21ed47f73a3b1e9620f"}
+      - {file: "blueprint.md", start: 144356, end: 145256, sha256: "72c4bf07d0bfb15b6ec1b6ffb49b35798c0562bda3d2da6c0ddbf7fb338fd0ae"}
+  - id: e28
+    kind: statement-observation
+    status: open
+    title: "State the degree as an upper bound"
+    tex:
+      - {file: "tex/main.tex", start: 138499, end: 139328, sha256: "61762c121027dbb14cf4156533c04de13322a58770f65559977d41d5a66cbff8"}
+      - {file: "tex/main.tex", start: 142941, end: 143600, sha256: "01a626df10c28e059394e05517b4f6690216a87ea7a6d8b58d5da06e4aa7f181"}
+    lean: [Bolte2025Geometric.SSI.lemma33, Bolte2025Geometric.reduce_correct]
+    text: "The hardness theorem uses degree at most five, which is what the Lean degree bounds establish."
+    details:
+      - {file: "blueprint.md", start: 170028, end: 170222, sha256: "d430ab32fd703f292cb630f7608835b3dd906ce5af2e11230de30b8082237383"}
+      - {file: "blueprint.md", start: 146576, end: 147205, sha256: "50c0b4ad22a727e85da8500cede9aafd1986f8568f16b91add7de1d4b1b39d18"}
+  - id: e29
+    kind: statement-observation
+    status: open
+    title: "State coefficient encoding size in big O notation"
+    tex:
+      - {file: "tex/main.tex", start: 139910, end: 140952, sha256: "1f04fbb58b5dc158869776a88780d841ca69ded83473cbb444f7cb54a0669c6a"}
+    lean: [Bolte2025Geometric.SSI.lemma33, Bolte2025Geometric.reduce_correct]
+    text: "The informal complexity proof uses a logarithmic bit bound up to a constant factor."
+    details:
+      - {file: "blueprint.md", start: 170222, end: 170454, sha256: "63667eda9df3c300a0108a6ba0f001ed0ca030d05f82338f5331eabd122f5388"}
+      - {file: "blueprint.md", start: 147205, end: 147863, sha256: "4f15bb53e487209a1e152a4be35d12e30d87b8dea4c45894875b876da9d7024b"}
+  - id: e30
+    kind: statement-observation
+    status: open
+    title: "Quantify subset sums over the interval"
+    tex:
+      - {file: "tex/main.tex", start: 165866, end: 171102, sha256: "611d941333981a37b2a4e52a300531e0b4a662801b4b759aa642d5eec2326057"}
+    lean: [Bolte2025Geometric.SSI.Yes, Bolte2025Geometric.reduce_correct]
+    text: "In the complementary condition, every integer in the interval must admit a subset with that sum."
+    details:
+      - {file: "blueprint.md", start: 168692, end: 169665, sha256: "eb90ab218d5d58b877ce8fe009b617add18fe61cde133d619f8dbbf73b7f173b"}
+      - {file: "blueprint.md", start: 145629, end: 146096, sha256: "66946c59bc54447564b47f9c6d1dc407982f51ffdd819be74428e1aa209cbc8e"}
+  - id: e31
+    kind: statement-observation
+    status: open
+    title: "Separate value constancy from minimizer uniqueness"
+    tex:
+      - {file: "tex/main.tex", start: 81879, end: 82123, sha256: "c1d2c3170c16155366d44e40fbd856f9f5a6b4ab2b54f6f26215fd0b01878f89"}
+      - {file: "tex/main.tex", start: 121630, end: 121961, sha256: "ee4c680a7dd97a371f4d3b340cae662330eb84644be551726026c0fac805ecfc"}
+    lean: [Bolte2025Geometric.lemma219_exists, Bolte2025Geometric.Unconditional.thm218_main, Bolte2025Geometric.Unconditional.pess_thm221]
+    text: "The indicator construction can have many lower minimizers, and its upper objective agrees on all of them."
+    details:
+      - {file: "blueprint.md", start: 166590, end: 166862, sha256: "d389ebd53a1b8618fc28becf7f86e0ced31cf4f4c24dfb7b7482ef572fff1cbd"}
+      - {file: "blueprint.md", start: 112142, end: 112623, sha256: "66f36459cd76fc7d5517fed1ec7d9f551ee30de200c9d70000a74baf3d1dcfcd"}
+  - id: e32
+    kind: formalization-note
+    status: open
+    title: "Use the squared smooth term in the separable objective"
+    tex:
+      - {file: "tex/main.tex", start: 152505, end: 152896, sha256: "0aebd1f8c5ccf5eaaa8f097f7b02cd7561fc5582406a53457d13362de0590ca3"}
+    lean: [Bolte2025Geometric.exists_smooth_of_lowerSemicontinuous_proper]
+    text: "The separability argument concerns the square of the epigraph-defining function."
+    details:
+      - {file: "blueprint.md", start: 166862, end: 167105, sha256: "d52f1b618a34a6871012b728bd2799a87e400501d2b56534dbb1989b9000fd29"}
+      - {file: "blueprint.md", start: 70953, end: 71341, sha256: "694359563f6c9772021c7c4417521ef98f8ca3d1238dd1ccbd6fa486d52d563b"}
+  - id: e34
+    kind: formalization-note
+    status: open
+    title: "Use the real epigraph of the extended-real target"
+    tex:
+      - {file: "tex/main.tex", start: 149100, end: 149422, sha256: "ec90a0c73c48fec51b1f05b88c3f1d6db763d670a78f317d8d3db3e8c587ec5c"}
+      - {file: "tex/main.tex", start: 151496, end: 152041, sha256: "eceba1325c5cf0bf7df07cb314be187e7c7f78ef25454a1b0c1f4458a6cfc465"}
+    lean: [Bolte2025Geometric.exists_smooth_of_lowerSemicontinuous_proper]
+    text: "The proof needs the closed real epigraph of the lower semicontinuous extended-real function."
+    details:
+      - {file: "blueprint.md", start: 167381, end: 167780, sha256: "9946fdde4ef16d38b5ae36f2ec04eaf734d75ebc71d9b643d567b9e046cd9813"}
+      - {file: "blueprint.md", start: 70103, end: 70952, sha256: "10ede86767253307fefc84ae27de046a0f02fa321da6099ea6b91b2e858c86c2"}

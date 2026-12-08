@@ -1,4 +1,4 @@
-import HardnessBilevel
+import Bolte2025Geometric
 
 /-!
 Axiom check for the main results. Run with `lake lean scripts/CheckAxioms.lean`
@@ -6,7 +6,7 @@ Axiom check for the main results. Run with `lake lean scripts/CheckAxioms.lean`
 the assumption classes A1–A3 are hypotheses of the theorems that need them, never axioms.
 -/
 
-open Bilevel
+open Bolte2025Geometric
 
 -- Theorem 1.1 (smooth data) and its pessimistic twin
 #print axioms exists_smooth_of_lowerSemicontinuous

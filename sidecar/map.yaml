@@ -1,0 +1,174 @@
+# Numbered statements of arXiv:2407.12372v2 and their Lean counterparts
+# (schema: https://github.com/svaiter/mypubs/blob/main/schemas/map.schema.json).
+# Assumed results are not listed here: they are extracted from Lean by `lake exe assumed`.
+
+statements:
+  - id: bp
+    label: "eq:simple-bilevel-poly-optim"
+    number: "BP"
+    kind: definition
+    lean:
+      conditional: [Bolte2025Geometric.argminSet]
+    fidelity: exact
+  - id: thm11
+    label: "prop:reduction-lsc"
+    number: "1.1"
+    kind: theorem
+    main: true
+    lean:
+      conditional: [Bolte2025Geometric.exists_smooth_of_lowerSemicontinuous_proper]
+    fidelity: clarified
+    remarks: [e14, e32, e34]
+    uses: [bp]
+  - id: def22
+    label: "def:extended-semi-algebraic-function"
+    number: "2.2"
+    kind: definition
+    lean:
+      conditional: [Bolte2025Geometric.IsExtSemialgebraic]
+    fidelity: exact
+    remarks: [e13]
+  - id: thm23
+    label: "theorem:projection-theorem"
+    number: "2.3"
+    kind: theorem
+    lean:
+      conditional: [SVaiterLib.Assumed.TarskiSeidenberg]
+      unconditional: [SVaiterLib.Assumed.instTarskiSeidenberg]
+    fidelity: exact
+  - id: prop24
+    label: "lemma:closed-semi-algebraic-set"
+    number: "2.4"
+    kind: proposition
+    lean:
+      conditional: [SVaiterLib.Assumed.FinitenessTheorem]
+      unconditional: [SVaiterLib.Assumed.instFinitenessTheorem]
+    fidelity: exact
+  - id: prop25
+    label: "lemma:growth-semi-algebraic-functions"
+    number: "2.5"
+    kind: proposition
+    lean:
+      conditional: [SVaiterLib.Assumed.PolynomialGrowth]
+      unconditional: [SVaiterLib.Assumed.instPolynomialGrowth]
+    fidelity: corrected
+    remarks: [e1]
+  - id: prop26
+    label: "cor:upper-bound-nonconvex-class"
+    number: "2.6"
+    kind: proposition
+    lean:
+      conditional: [Bolte2025Geometric.valueFun_isExtSemialgebraic]
+      unconditional: [Bolte2025Geometric.Unconditional.valueFun_isExtSemialgebraic]
+    fidelity: generalized
+    remarks: [e6, e8]
+    uses: [bp, def22, thm23]
+  - id: cor29
+    label: "lemma:upper-bound-compact-nonconvex-class"
+    number: "2.9"
+    kind: corollary
+    lean:
+      conditional: [Bolte2025Geometric.cor29]
+    fidelity: corrected
+    remarks: [e9]
+    uses: [bp]
+  - id: thm212
+    label: "theorem:closed=SA"
+    number: "2.12"
+    kind: theorem
+    main: true
+    lean:
+      conditional: [Bolte2025Geometric.thm212_eq_SA]
+      unconditional: [Bolte2025Geometric.Unconditional.thm212_eq_SA]
+    fidelity: corrected
+    remarks: [e2, e3, e10, e11, e13]
+    uses: [def22, prop26]
+  - id: thm215
+    label: "theorem:compact=lsc+bc"
+    number: "2.15"
+    kind: theorem
+    main: true
+    lean:
+      conditional: [Bolte2025Geometric.thm215_eq]
+      unconditional: [Bolte2025Geometric.Unconditional.thm215_eq]
+    fidelity: exact
+    remarks: [e1, e4, e5]
+    uses: [prop24, prop25, thm23, prop26, cor29, bp]
+  - id: lem219
+    label: "lem:constrained-convex-construction"
+    number: "2.19"
+    kind: lemma
+    lean:
+      conditional: [Bolte2025Geometric.lemma219_exists]
+    fidelity: exact
+    remarks: [e18, e19, e31]
+  - id: thm218
+    label: "theorem:convex-closed-bilevel-class"
+    number: "2.18"
+    kind: theorem
+    main: true
+    lean:
+      conditional: [Bolte2025Geometric.thm218_main]
+      unconditional: [Bolte2025Geometric.Unconditional.thm218_main]
+    fidelity: clarified
+    remarks: [e2, e17, e19, e31]
+    uses: [lem219, prop26]
+  - id: thm220
+    label: "theorem:convex-compact-bilevel-class"
+    number: "2.20"
+    kind: theorem
+    main: true
+    lean:
+      conditional: [Bolte2025Geometric.thm220_main]
+      unconditional: [Bolte2025Geometric.Unconditional.thm220_main]
+    fidelity: clarified
+    remarks: [e17, e20, e21, e23]
+    uses: [prop24, cor29, prop26, thm215]
+  - id: thm221
+    label: "theorem:compact-convex=LSC"
+    number: "2.21"
+    kind: theorem
+    main: true
+    lean:
+      conditional: [Bolte2025Geometric.thm221_eq]
+      unconditional: [Bolte2025Geometric.Unconditional.thm221_eq]
+    fidelity: corrected
+    remarks: [e6, e7, e15, e16, e17]
+    uses: [thm215, prop26, cor29, thm23]
+  - id: pessimistic
+    label: "subsection:summary_results"
+    number: "2.4"
+    kind: remark
+    lean:
+      conditional: [Bolte2025Geometric.pess_thm221]
+      unconditional: [Bolte2025Geometric.Unconditional.pess_thm221]
+    fidelity: corrected
+    remarks: [e11, e31]
+    uses: [thm11, cor29, thm212, thm215, thm218, thm220, thm221, bp]
+  - id: ssi
+    label: "prob:subset-sum-interval"
+    number: "3.1"
+    kind: definition
+    lean:
+      conditional: [Bolte2025Geometric.SSI.Yes]
+    fidelity: exact
+    remarks: [e30]
+  - id: lem33
+    label: "lemma:hardness-bounded"
+    number: "3.3"
+    kind: lemma
+    lean:
+      conditional: [Bolte2025Geometric.SSI.lemma33]
+    fidelity: corrected
+    remarks: [e25, e27, e28, e29]
+    uses: [ssi, bp]
+  - id: thm32
+    label: "theorem:hardness2"
+    number: "3.2"
+    kind: theorem
+    main: true
+    lean:
+      conditional: [Bolte2025Geometric.reduce_correct]
+    fidelity: partial
+    remarks: [e28, e29, e30]
+    uses: [lem33, ssi]

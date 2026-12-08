@@ -13,3 +13,10 @@ Provenance for the blueprint (not part of the formalization itself).
 
 Paths of the form `/tmp/.../scratchpad/...` inside these files refer to the planning session's working
 directory (paper text, Mathlib checkout) and are not reproduced here. Nothing in these notes was compiled with Lean.
+
+**Names.** These notes, `PLAN.md` and `../blueprint.md` predate the move to the
+[mypubs conventions](https://github.com/svaiter/mypubs/blob/main/CONVENTIONS.md): library `HardnessBilevel` is now
+`Bolte2025Geometric` (namespace `Bilevel` → `Bolte2025Geometric`), `HardnessBilevelUnconditional` is
+`Bolte2025Geometric.Unconditional`, and the assumptions A1, A2, A3 (`HasSemialgebraicProjections`,
+`HasFinitenessTheorem`, `HasGrowthBound`) are `SVaiterLib.Assumed.TarskiSeidenberg`, `.FinitenessTheorem`,
+`.PolynomialGrowth`. The texts are kept unchanged: `sidecar/remarks.yaml` anchors into `blueprint.md` by hash.

@@ -1,0 +1,12 @@
+# Pinned arXiv source (schema: https://github.com/svaiter/mypubs/blob/main/schemas/source-lock.schema.json)
+arxiv: 2407.12372v2
+license: arXiv-nonexclusive-distrib-1.0
+retrieved: "2026-12-08"
+dir: tex
+main: main.tex
+files:
+  main.bbl: 51ee6c748e5983eef1a20ddb310cfde895e9aa80eabe74a0ca775b8411421c9a
+  main.tex: 28a352ee0e9746a949f0db149a8ea37f8038ffb1654a96ef343830dff169bfb9
+  poly_hierarchy.pdf: 7a283288a4421f585240c78e6ae2b90f48dd12a348825e7921cb82258d960df3
+  sn-jnl.cls: e5dfcecf9b1873725ebac576b2732b8cc21d320b34748bf95b4f9d26a631ebd0
+  sn-mathphys-num.bst: 9f54bd1e93035022a5a6cfe0d5e0a2b0aedcb762079d3e487befa2bf2ecd1db8

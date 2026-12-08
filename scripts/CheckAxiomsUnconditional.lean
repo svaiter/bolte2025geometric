@@ -1,23 +1,25 @@
-import HardnessBilevelUnconditional
+import Bolte2025Geometric.Unconditional
 
 /-!
-Axiom check for the assumption-free forms of the main theorems (library `HardnessBilevelUnconditional`).
+Axiom check for the assumption-free forms of the main theorems (library `Bolte2025Geometric.Unconditional`).
 Run with `lake lean scripts/CheckAxiomsUnconditional.lean` (or `scripts/check.sh`). Every line must print
 exactly `[propext, Classical.choice, Quot.sound]`: the three real-algebraic-geometry facts A1–A3 are proved
-(Semialgebraic companion library on top of TauCeti), not assumed.
+(SVaiterLib.Assumed.Proofs, on top of TauCeti), not assumed.
 -/
 
-open Bilevel
+open SVaiterLib
+
+open Bolte2025Geometric
 
 -- instance search finds the three proved instances
-example : HasSemialgebraicProjections := inferInstance
-example : HasFinitenessTheorem := inferInstance
-example : HasGrowthBound := inferInstance
+example : Assumed.TarskiSeidenberg := inferInstance
+example : Assumed.FinitenessTheorem := inferInstance
+example : Assumed.PolynomialGrowth := inferInstance
 
 -- the three proved instances
-#print axioms instHasSemialgebraicProjections
-#print axioms instHasFinitenessTheorem
-#print axioms instHasGrowthBound
+#print axioms Assumed.instTarskiSeidenberg
+#print axioms Assumed.instFinitenessTheorem
+#print axioms Assumed.instPolynomialGrowth
 -- Proposition 2.6 and its pessimistic twin
 #print axioms Unconditional.valueFun_isExtSemialgebraic
 #print axioms Unconditional.pvalueFun_isExtSemialgebraic

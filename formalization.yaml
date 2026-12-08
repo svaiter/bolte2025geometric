@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Bolte2025Geometric"
+  description: >-
+    Lean 4 formalization of "Geometric and computational hardness of bilevel programming"
+    (arXiv:2407.12372v2), following https://github.com/svaiter/mypubs/blob/main/CONVENTIONS.md.
+  authors:
+    - "Samuel Vaiter"
+  license: "NOASSERTION"
+
+sources:
+  - title: "Geometric and computational hardness of bilevel programming"
+    authors:
+      - "Jérôme Bolte"
+      - "Tùng Lê"
+      - "Edouard Pauwels"
+      - "Samuel Vaiter"
+    id: "arXiv:2407.12372v2"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2407.12372v2"
+    relationship: "formalizes"
+    license: "arXiv-nonexclusive-distrib-1.0"
+    author_endorsement: "participated"
+    note: "TeX of v2 vendored unmodified in tex/ (hashes in sidecar/source.lock)."
+
+related_formalizations:
+  - id: "https://github.com/svaiter/SVaiterLib"
+    relationship: "builds-on"
+    note: "Assumed literature results (Tarski–Seidenberg, finiteness theorem, polynomial growth) and their proofs."
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+classification:
+  arxiv:
+    - "cs.CC"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Claude Opus (Lean writers)"
+        - "Claude Sonnet (Lean auditors)"
+      notes: "Blueprint, Lean formalization and audits; see notes/ and PLAN.md history."
+    - method: "autonomous"
+      models:
+        - "GPT-6.1 Sol (editorial writer)"
+        - "GPT-6 Astra (independent reviewers)"
+      notes: "Editorial layer of the visual paper (visual-paper/), with hash-bound review verdicts."
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      notes: "Migration to the mypubs conventions: SVaiterLib assumed results, sidecar files."
+  notes: "No human intervention on the Lean code."
+
+status:
+  scope: >-
+    Theorems 1.1, 2.12, 2.15, 2.18, 2.20, 2.21, Proposition 2.6, Corollary 2.9, Lemmas 2.19 and 3.3, the pessimistic
+    counterparts (§2.4) and the reduction of Theorem 3.2 (its complexity-theoretic part is not formalized).
+    Statement-by-statement mapping and fidelity: sidecar/map.yaml.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Bolte2025Geometric.exists_smooth_of_lowerSemicontinuous_proper"
+      file: "Bolte2025Geometric/Smooth/Thm11.lean"
+    - declaration: "Bolte2025Geometric.Unconditional.thm212_eq_SA"
+      file: "Bolte2025Geometric/Unconditional/Main.lean"
+      literature_dependencies: &all3
+        - statement: "SVaiterLib.Assumed.TarskiSeidenberg (proved)"
+          source: "Tarski–Seidenberg theorem, arXiv:2407.12372v2 Theorem 2.3"
+        - statement: "SVaiterLib.Assumed.FinitenessTheorem (proved)"
+          source: "Benedetti–Risler 1990, Exercise 2.5.7; arXiv:2407.12372v2 Proposition 2.4"
+        - statement: "SVaiterLib.Assumed.PolynomialGrowth (proved; corrected statement)"
+          source: "van den Dries–Miller 1996, §4.12; arXiv:2407.12372v2 Proposition 2.5"
+    - declaration: "Bolte2025Geometric.Unconditional.thm215_eq"
+      file: "Bolte2025Geometric/Unconditional/Main.lean"
+      literature_dependencies: *all3
+    - declaration: "Bolte2025Geometric.Unconditional.thm218_main"
+      file: "Bolte2025Geometric/Unconditional/Main.lean"
+    - declaration: "Bolte2025Geometric.Unconditional.thm220_main"
+      file: "Bolte2025Geometric/Unconditional/Main.lean"
+    - declaration: "Bolte2025Geometric.Unconditional.thm221_eq"
+      file: "Bolte2025Geometric/Unconditional/Main.lean"
+    - declaration: "Bolte2025Geometric.reduce_correct"
+      file: "Bolte2025Geometric/Hardness/Reduction.lean"
+
+fidelity:
+  divergences: >-
+    Per statement in sidecar/map.yaml (fidelity) and sidecar/remarks.yaml (formalization remarks). In particular
+    Proposition 2.5 is formalized in a corrected form (it is false as stated for n ≥ 2).
+
+review:
+  status: "automated"
+  notes: >-
+    Lean audits by independent model sessions (notes/audit, notes/lean-reports). Formalization remarks have status
+    `open` until the authors review them.

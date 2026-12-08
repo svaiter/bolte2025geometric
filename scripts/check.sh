@@ -1,58 +1,53 @@
 #!/usr/bin/env bash
-# Full build + hygiene + axiom checks for HardnessBilevel (core library) and HardnessBilevelUnconditional
-# (proved instances of the assumption classes and assumption-free corollaries).
+# Full check of the formalization: build, forbidden tokens, no assumed-result instance in the conditional layer,
+# axioms of the main theorems (conditional and unconditional forms).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/env.sh
+fail() { echo "FAIL: $*"; exit 1; }
+
 echo "== build =="
-lake build 2>&1 | grep -v "module system" | tail -2
-echo "== hygiene: sorry / admit / native_decide / axiom / unsafe / implemented_by / extern / opaque =="
-# (mentions inside backticks or on comment lines are allowed; the axiom checks below are the real guard)
-SRC="HardnessBilevel HardnessBilevel.lean HardnessBilevelUnconditional HardnessBilevelUnconditional.lean"
-PAT='\b(sorry|admit|native_decide|implemented_by|extern)\b|^\s*(private\s+|protected\s+)?(axiom|unsafe|opaque)\b'
+lake build 2>&1 | grep -E "error|Build completed" || true
+lake build >/dev/null 2>&1 || fail "build"
+# `lake exe assumed` loads .olean files from the build directories: materialize them (cheap, local modules only).
+LAKE_ARTIFACT_CACHE=false lake build >/dev/null 2>&1 || fail "build (materialized)"
+
+echo "== forbidden tokens =="
+SRC="Bolte2025Geometric Bolte2025Geometric.lean"
+PAT='\b(sorry|admit|native_decide|implemented_by|extern)\b|^\s*(private\s+|protected\s+)?(axiom|unsafe|opaque)\b|set_option\s+debug\.'
 SKIP='`[^`]*(sorry|admit|native_decide|axiom|unsafe|implemented_by|extern|opaque)|^[^:]+:[0-9]+:\s*(--|/-|\*)'
 if grep -rnE "$PAT" $SRC | grep -vE "$SKIP" | grep -q .; then
-  grep -rnE "$PAT" $SRC | grep -vE "$SKIP"
-  echo "FAIL: forbidden token"; exit 1
+  grep -rnE "$PAT" $SRC | grep -vE "$SKIP"; fail "forbidden token"
+fi
+if grep -rnE '^\s*(@\[[^]]*\]\s*)?(noncomputable\s+)?(scoped\s+|local\s+)?instance\s.*Assumed\.|attribute\s*\[[^]]*instance' $SRC; then
+  fail "instance of an assumed result declared in the paper (only SVaiterLib.Assumed.Proofs may)"
 fi
 echo "none"
-echo "== hygiene: no instance of the assumption classes in the core library =="
-if grep -rnE '^\s*(@\[[^]]*\]\s*)?(noncomputable\s+)?(scoped\s+|local\s+)?instance\b.*(HasSemialgebraicProjections|HasFinitenessTheorem|HasGrowthBound)' HardnessBilevel; then echo "FAIL: instance of an assumption class in the core library"; exit 1; fi
-if grep -rnE '^\s*(@\[[^]]*\]\s*)?(noncomputable\s+)?(scoped\s+|local\s+)?instance\b' HardnessBilevel/Assumptions; then echo "FAIL: instance declared in Assumptions/"; exit 1; fi
-echo "none"
-echo "== hygiene: the instances of the assumption classes are exactly the three proved ones =="
-found="$(grep -rhoE '^\s*instance\s+\S+\s*:\s*(HasSemialgebraicProjections|HasFinitenessTheorem|HasGrowthBound)\b' HardnessBilevelUnconditional | sed -E 's/^\s*//' | sort)"
-expected="$(printf '%s\n' 'instance instHasFinitenessTheorem : HasFinitenessTheorem' 'instance instHasGrowthBound : HasGrowthBound' 'instance instHasSemialgebraicProjections : HasSemialgebraicProjections' | sort)"
-if [ "$found" != "$expected" ] || [ "$(grep -rcE '^\s*(@\[[^]]*\]\s*)?(noncomputable\s+)?(scoped\s+|local\s+)?instance\b' HardnessBilevelUnconditional | awk -F: '{s+=$2} END {print s}')" != 3 ]; then
-  echo "$found"; echo "FAIL: unexpected instance declarations in HardnessBilevelUnconditional"; exit 1
-fi
-if grep -rnE 'attribute\s*\[[^]]*instance' HardnessBilevel HardnessBilevelUnconditional; then echo "FAIL: instance attribute set outside an instance declaration"; exit 1; fi
-echo "ok (each is proved; its axioms are printed below)"
-echo "== instance search fails in the core library =="
-if [ -n "$(lake lean scripts/CheckNoInstance.lean 2>/dev/null)" ]; then
-  lake lean scripts/CheckNoInstance.lean 2>/dev/null; echo "FAIL: an instance of an assumption class is in scope in the core library"; exit 1
-fi
-echo "ok"
+
+echo "== conditional layer: no instance of an assumed result in scope =="
+LAKE_ARTIFACT_CACHE=false lake exe assumed --list --import Bolte2025Geometric | python3 -c '
+import json, sys
+bad = {c: v["instances"] for c, v in json.load(sys.stdin).items() if v["instances"]}
+print("\n".join(f"{c}: {i}" for c, i in bad.items()) or "ok")
+sys.exit(1 if bad else 0)' || fail "an instance of an assumed result is in scope in the conditional layer"
 
 # check_axioms FILE: every `#print axioms` of FILE must report exactly the three standard axioms.
 check_axioms() {
   local file="$1" out n
   out="$(mktemp)"
-  lake lean "$file" 2>/dev/null | tee "$out"
+  # long names make Lean wrap the axiom list: join continuation lines (they start with a space)
+  lake lean "$file" 2>/dev/null | awk '/^ /{printf "%s", $0; next} NR>1{print ""} {printf "%s", $0} END{print ""}' | tee "$out"
   n="$(grep -c '^#print axioms' "$file")"
   if grep -vE "depends on axioms: \[propext, Classical.choice, Quot.sound\]|^$" "$out" | grep -q .; then
-    echo "FAIL: unexpected axiom or error in $file"; exit 1
+    fail "unexpected axiom or error in $file"
   fi
-  if [ "$(grep -c 'depends on axioms' "$out")" != "$n" ]; then
-    echo "FAIL: expected $n axiom reports from $file"; exit 1
-  fi
+  [ "$(grep -c 'depends on axioms' "$out")" = "$n" ] || fail "expected $n axiom reports from $file"
 }
-echo "== axioms of the main theorems (core library; assumptions are class binders) =="
+echo "== axioms of the main theorems (conditional layer; assumed results are class binders) =="
 check_axioms scripts/CheckAxioms.lean
-echo "== axioms of the proved instances and of the assumption-free corollaries =="
+echo "== axioms of the proved assumed results and of the unconditional forms =="
 check_axioms scripts/CheckAxiomsUnconditional.lean
-# every theorem of HardnessBilevelUnconditional/Main.lean must be listed in the axiom check
-for t in $(grep -oE '^theorem [A-Za-z0-9_]+' HardnessBilevelUnconditional/Main.lean | awk '{print $2}'); do
-  grep -q "^#print axioms Unconditional.$t\$" scripts/CheckAxiomsUnconditional.lean || { echo "FAIL: $t is not axiom-checked"; exit 1; }
+for t in $(grep -oE '^theorem [A-Za-z0-9_]+' Bolte2025Geometric/Unconditional/Main.lean | awk '{print $2}'); do
+  grep -q "^#print axioms Unconditional.$t\$" scripts/CheckAxiomsUnconditional.lean || fail "$t is not axiom-checked"
 done
 echo "OK: all listed theorems depend only on propext, Classical.choice, Quot.sound"
